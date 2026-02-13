@@ -4,7 +4,7 @@ import {
   IsEmail,
   IsEnum,
   IsOptional,
-  IsDateString,
+  IsDate,
   IsUrl,
 } from 'class-validator';
 import { ServiceType } from '../../core/entity/service-type.enum';
@@ -32,7 +32,7 @@ export class CreateMemberRequestDto {
     required: false,
   })
   @IsOptional()
-  @IsDateString({}, { message: 'Birth date must be a valid date' })
+  @IsDate({ message: 'Birth date must be a valid date' })
   @Type(() => Date)
   birthDate?: Date;
 
